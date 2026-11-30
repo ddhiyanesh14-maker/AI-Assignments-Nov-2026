@@ -1,0 +1,15 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+.env
+.env.*
+!.env.example
+chroma_db
+chroma_db_incomplete_backup
+data/documents
+agent_output
+traces/*.jsonl
+evaluation/results.json
+.streamlit/secrets.toml
+*.ipynb_checkpoints

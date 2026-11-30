@@ -11,3 +11,6 @@ evaluation/results.json
 .streamlit/secrets.toml
 
 chroma_db_incomplete_backup/
+
+chroma_db_deploy.zip
+.mcp.json

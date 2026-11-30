@@ -1,25 +1,34 @@
 import logging
+import os
 import time
 from collections import defaultdict, deque
 from threading import Lock
+from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from agri_agent.agent import Agent, BudgetExceeded
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("agri-api")
-app = FastAPI(title="Agriculture Knowledge Agent API", version="1.0.0")
-agent = None
-_hits = defaultdict(deque)
-_lock = Lock()
-RATE_LIMIT = 10
+
+app = FastAPI(title="Agriculture Knowledge Agent API", version="1.1.0")
+
+_agent: Agent | None = None
+_agent_lock = Lock()
+_hits: dict[str, deque[float]] = defaultdict(deque)
+_rate_lock = Lock()
+RATE_LIMIT = max(1, int(os.getenv("RATE_LIMIT_PER_MINUTE", "10")))
 WINDOW_SECONDS = 60
+
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
+    # Retained for API compatibility. A boolean alone is not sufficient
+    # authorization for the agent's exact-action file-writing workflow.
     confirm_actions: bool = False
+
 
 class AskResponse(BaseModel):
     answer: str
@@ -28,51 +37,89 @@ class AskResponse(BaseModel):
     steps: int
     tokens: int
     cost_usd: float
-    tool_calls: list[dict]
+    tool_calls: list[dict[str, Any]]
 
-@app.on_event("startup")
-def startup():
-    global agent
-    try:
-        agent = Agent()
-    except Exception as exc:
-        logger.warning("Agent initialization deferred: %s", type(exc).__name__)
+
+def get_agent() -> Agent:
+    global _agent
+    if _agent is None:
+        with _agent_lock:
+            if _agent is None:
+                # Public API deliberately uses the basic agent mode.
+                # Side-effect tools remain disabled.
+                _agent = Agent(enable_side_effects=False)
+    return _agent
+
+
+def check_rate_limit(caller: str) -> None:
+    now = time.monotonic()
+    with _rate_lock:
+        bucket = _hits[caller]
+        while bucket and now - bucket[0] >= WINDOW_SECONDS:
+            bucket.popleft()
+        if len(bucket) >= RATE_LIMIT:
+            raise HTTPException(
+                status_code=429,
+                detail="Rate limit exceeded. Try again later.",
+            )
+        bucket.append(now)
+
 
 @app.get("/health")
 def health():
-    return {"status":"ok", "agent_ready":agent is not None}
+    try:
+        get_agent()
+        ready = True
+    except Exception as exc:
+        logger.warning("health agent_ready=false error_type=%s", type(exc).__name__)
+        ready = False
+    return {"status": "ok", "agent_ready": ready}
+
 
 @app.post("/ask", response_model=AskResponse)
 def ask(payload: AskRequest, request: Request):
-    global agent
-    if agent is None:
-        try:
-            agent = Agent()
-        except Exception:
-            raise HTTPException(status_code=503, detail="Agent is not configured. Check API key and vector database.")
     caller = request.client.host if request.client else "unknown"
-    now = time.time()
-    with _lock:
-        bucket = _hits[caller]
-        while bucket and now - bucket[0] > WINDOW_SECONDS:
-            bucket.popleft()
-        if len(bucket) >= RATE_LIMIT:
-            raise HTTPException(status_code=429, detail="Rate limit exceeded. Try again later.")
-        bucket.append(now)
+    check_rate_limit(caller)
+
     started = time.perf_counter()
     try:
-        result = agent.ask(payload.question, confirm_actions=payload.confirm_actions)
-        latency = (time.perf_counter() - started) * 1000
-        # Avoid logging question text, retrieved passages or personal data.
+        result = get_agent().ask(payload.question)
+        latency_ms = (time.perf_counter() - started) * 1000
+
+        # Never log the question, retrieved passages, or personal data.
         logger.info(
-            "ask ok=true caller=%s q_len=%d latency_ms=%.2f tokens=%d cost_usd=%.8f run_id=%s",
-            caller, len(payload.question), latency, result["tokens"], result["cost_usd"], result["run_id"]
+            "ask ok=true caller=%s question_length=%d latency_ms=%.2f "
+            "tokens=%d cost_usd=%.8f run_id=%s",
+            caller,
+            len(payload.question),
+            latency_ms,
+            result["tokens"],
+            result["cost_usd"],
+            result["run_id"],
         )
         return result
-    except BudgetExceeded as exc:
-        raise HTTPException(status_code=429, detail=str(exc))
+
+    except BudgetExceeded:
+        logger.warning("ask ok=false caller=%s outcome=budget_exceeded", caller)
+        raise HTTPException(
+            status_code=429,
+            detail="The agent reached its configured token budget.",
+        )
     except ValueError as exc:
+        logger.warning(
+            "ask ok=false caller=%s outcome=validation_error error_type=%s",
+            caller,
+            type(exc).__name__,
+        )
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
-        logger.exception("ask failed caller=%s q_len=%d", caller, len(payload.question))
-        raise HTTPException(status_code=500, detail="The request could not be completed.")
+        # Log only the exception class, not request contents or traceback.
+        logger.error(
+            "ask ok=false caller=%s outcome=internal_error error_type=%s",
+            caller,
+            type(exc).__name__,
+        )
+        raise HTTPException(
+            status_code=500,
+            detail="The request could not be completed.",
+        )
