@@ -228,30 +228,31 @@ Representative tool-call evidence for Assignment 01 is documented in `01-tool-ca
 
 | # | Requirement | Status |
 |---|---|---|
-| 1 | Define the target user and problem | Project scope documented; mentor validation still to be confirmed |
-| 2 | Preserve Week 1–3 work | Requires final repository verification |
+| 1 | Define the target user and problem | Documented |
+| 2 | Preserve Week 1–3 work | Verified in the repository branch |
 | 3 | Implement at least three tools, including MCP integration | Completed and tested |
-| 4 | Record agent execution traces | Implemented; trace evidence available |
-| 5 | Evaluate ten cases and document failures | Completed across multiple runs |
-| 6 | Deploy a publicly accessible demo | Deployed and verified |
+| 4 | Record agent execution traces | Implemented; sanitized trace evidence and representative IDs documented |
+| 5 | Evaluate ten cases and document failures | Completed across multiple runs; see `evaluation/REPORT.md` |
+| 6 | Deploy a publicly accessible demo | Deployed and verified on Railway |
 | 7 | Document architecture, results and limitations | Completed |
 | 8 | Record a demonstration video under three minutes | Pending |
-| 9 | Complete the personal AI-use reflection | Pending |
+| 9 | Complete the personal AI-use reflection | Draft completed; personal accuracy review required |
 
 ### Remaining submission tasks
 
-- [ ] Verify Week 1–3 deliverables are visible in the final repository.
-- [ ] Complete `05-readme-and-demo/HOW_I_USED_AI.md` using personal experience.
-- [ ] Record and upload the demonstration video.
-- [ ] Add the actual video URL to the README.
-- [ ] Verify the project can be set up from a clean clone.
-- [ ] Prepare the final pull request description with the live demo, video, and reviewed commit.
+- [ ] Review `05-readme-and-demo/HOW_I_USED_AI.md` and confirm it accurately reflects my experience.
+- [ ] Record and upload the demonstration video (under three minutes).
+- [ ] Add the actual video URL to the main project README.
+- [ ] Verify the project setup from a clean clone in a fresh virtual environment.
+- [ ] Create the final pull request for review.
 
 ## 10. Live demo
 
 **Frontend:** https://pacific-magic-production-00ebf7f6.up.railway.app
 
 **Backend:** https://ai-assignments-nov-2026-production.up.railway.app
+
+**Backend health check:** https://ai-assignments-nov-2026-production.up.railway.app/health
 
 **Demo video:** Pending recording.
 
