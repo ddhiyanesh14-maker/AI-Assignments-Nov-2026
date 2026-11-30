@@ -1,4 +1,4 @@
-# Assignment 5 â€” README and Demo Video
+# Assignment 5 ” README and Demo Video
 
 ## Project documentation
 
