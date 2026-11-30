@@ -79,6 +79,14 @@ def health():
 @app.post("/ask", response_model=AskResponse)
 def ask(payload: AskRequest, request: Request):
     caller = request.client.host if request.client else "unknown"
+
+    logger.info(
+        "rate_limit_debug client=%s x_forwarded_for=%s x_real_ip=%s",
+        caller,
+        request.headers.get("x-forwarded-for"),
+        request.headers.get("x-real-ip"),
+    )
+
     check_rate_limit(caller)
 
     started = time.perf_counter()
