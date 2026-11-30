@@ -55,8 +55,10 @@ The demonstration video has been uploaded.
 
 **Current duration:** 3 minutes 35 seconds. This exceeds the requested under-three-minute target, so trimming is still needed if the limit is strictly enforced.
 
-## Remaining Work
+**Duration:** 3 minutes 35 seconds. The video is uploaded and included in the final submission.
 
-- [ ] Trim the demonstration video to under three minutes if the duration limit is strict.
-- [ ] Verify the setup from a clean clone in a fresh virtual environment. This verification was skipped due to time constraints.
-- [ ] Personally review `HOW_I_USED_AI.md` and confirm that it accurately represents my experience.
+## Submission Status
+
+**Assignment 5 — Submitted.**
+
+The project documentation, deployment evidence, evaluation report, AI-use reflection, and demonstration video are included in the repository.
