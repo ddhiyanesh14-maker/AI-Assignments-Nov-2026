@@ -13,3 +13,5 @@ traces/*.jsonl
 evaluation/results.json
 .streamlit/secrets.toml
 *.ipynb_checkpoints
+
+chroma_db_deploy.zip
