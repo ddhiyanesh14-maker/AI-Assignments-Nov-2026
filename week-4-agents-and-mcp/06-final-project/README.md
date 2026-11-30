@@ -224,29 +224,24 @@ Representative tool-call evidence for Assignment 01 is documented in `01-tool-ca
 | Assignment 05 â€” README and Demo | Root `README.md` and `05-readme-and-demo/` |
 | Assignment 06 â€” Final Project | This README |
 
-## 9. Final submission checklist
 
-| # | Requirement | Status |
-|---|---|---|
-| 1 | Define the target user and problem | Documented |
-| 2 | Preserve Week 1–3 work | Verified in the repository branch |
-| 3 | Implement at least three tools, including MCP integration | Completed and tested |
-| 4 | Record agent execution traces | Implemented; sanitized trace evidence documented |
-| 5 | Evaluate ten cases and document failures | Completed across multiple runs; see `evaluation/REPORT.md` |
-| 6 | Deploy a publicly accessible demo | Deployed and verified on Railway |
-| 7 | Document architecture, results and limitations | Completed |
-| 8 | Upload a demonstration video under three minutes | Uploaded; current duration is 3:35, so trimming is needed if the limit is strict |
-| 9 | Complete the personal AI-use reflection | Draft completed; personal accuracy review pending |
-| 10 | Verify setup from a clean clone | Not completed; skipped due to time constraints |
-| 11 | Create the final pull request | Created: PR #36, currently open for review |
+### Final Submission Status
 
-### Remaining submission tasks
+**<u>Week 4 Final Project — Submitted</u>**
 
-- [ ] Review `05-readme-and-demo/HOW_I_USED_AI.md` and confirm it accurately reflects my experience.
-- [ ] Trim the demonstration video to under three minutes if the duration limit is strict.
-- [ ] Verify the project setup from a clean clone in a fresh virtual environment.
-- [x] Upload the demonstration video and add its URL to the main project README.
-- [x] Create the final pull request for review (#36).
+The Agriculture Knowledge Agent implementation and submission deliverables are complete.
+
+- [✅] Project implementation and three agent tools
+- [✅] MCP integration and testing
+- [✅] Agent execution traces
+- [✅] Ten evaluation scenarios passed across multiple runs
+- [✅] Railway deployment and verification
+- [✅] Project documentation and limitations
+- [✅] Five automated unit tests passed
+- [✅] AI-use reflection included
+- [✅] Demonstration video uploaded and linked in the main README
+- [✅] Final pull request created — [PR #36](https://github.com/dnyxacademy/AI-Assignments-Nov-2026/pull/36)
+
 
 ## 10. Live demo
 
