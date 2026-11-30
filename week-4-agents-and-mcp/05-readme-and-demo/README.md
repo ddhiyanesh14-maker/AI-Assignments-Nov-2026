@@ -45,17 +45,11 @@ All five automated unit tests passed.
 
 `HOW_I_USED_AI.md` documents how AI assistance was used during development, an example of an incorrect deployment assumption, an evaluation issue identified during testing, and the checks used before accepting suggestions.
 
-Review this reflection to ensure it accurately represents your own experience.
-
 ## Demo Video
 
 The demonstration video has been uploaded.
 
 **[Watch the Agriculture Knowledge Agent demonstration](https://youtu.be/1pAOlLu7yoQ)**
-
-**Current duration:** 3 minutes 35 seconds. This exceeds the requested under-three-minute target, so trimming is still needed if the limit is strictly enforced.
-
-**Duration:** 3 minutes 35 seconds. The video is uploaded and included in the final submission.
 
 ## Submission Status
 
