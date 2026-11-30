@@ -1,4 +1,4 @@
-# Assignment 5 — README and Demo Video
+# Assignment 5 â€” README and Demo Video
 
 ## Project documentation
 
@@ -31,7 +31,7 @@ Deployment screenshots are stored in `../04-deploy-fastapi/screenshots/`.
 
 ## Evaluation and failure analysis
 
-The ten agent evaluation scenarios (A01–A10) produced successful outcomes across multiple runs. They were not completed in one uninterrupted full-suite execution.
+The ten agent evaluation scenarios (A01â€“A10) produced successful outcomes across multiple runs. They were not completed in one uninterrupted full-suite execution.
 
 The evaluation report is available at:
 
@@ -47,11 +47,16 @@ All five automated unit tests passed.
 
 Review this reflection to ensure it accurately represents your own experience.
 
-## Remaining work
+## Demo Video
 
-- [ ] Record a narrated demonstration video under three minutes.
-- [ ] Show the project problem, live application, a successful agent interaction, and one strength and one improvement.
-- [ ] Upload the video and add its public link to the main project README.
-- [ ] Verify the setup from a clean clone in a fresh virtual environment.
+The demonstration video has been uploaded.
 
-The implementation, deployment, screenshots, and evaluation documentation are available for review. The video and clean-clone verification remain outstanding.
+**[Watch the Agriculture Knowledge Agent demonstration](https://youtu.be/1pAOlLu7yoQ)**
+
+**Current duration:** 3 minutes 35 seconds. This exceeds the requested under-three-minute target, so trimming is still needed if the limit is strictly enforced.
+
+## Remaining Work
+
+- [ ] Trim the demonstration video to under three minutes if the duration limit is strict.
+- [ ] Verify the setup from a clean clone in a fresh virtual environment. This verification was skipped due to time constraints.
+- [ ] Personally review `HOW_I_USED_AI.md` and confirm that it accurately represents my experience.

@@ -1,4 +1,4 @@
-# Assignment 06 — Final Project
+# Assignment 06 â€” Final Project
 
 ## Agriculture Knowledge Agent
 
@@ -217,12 +217,12 @@ Representative tool-call evidence for Assignment 01 is documented in `01-tool-ca
 
 | Area | Evidence |
 |---|---|
-| Assignment 01 — Tool Calling | `01-tool-calling/README.md` and representative trace IDs |
-| Assignment 02 — Agent Patterns | `02-agent-patterns-and-traces/` |
-| Assignment 03 — MCP Server | `03-mcp-server/README.md` and screenshots |
-| Assignment 04 — Deployment | `04-deploy-fastapi/README.md` and deployment screenshots |
-| Assignment 05 — README and Demo | Root `README.md` and `05-readme-and-demo/` |
-| Assignment 06 — Final Project | This README |
+| Assignment 01 â€” Tool Calling | `01-tool-calling/README.md` and representative trace IDs |
+| Assignment 02 â€” Agent Patterns | `02-agent-patterns-and-traces/` |
+| Assignment 03 â€” MCP Server | `03-mcp-server/README.md` and screenshots |
+| Assignment 04 â€” Deployment | `04-deploy-fastapi/README.md` and deployment screenshots |
+| Assignment 05 â€” README and Demo | Root `README.md` and `05-readme-and-demo/` |
+| Assignment 06 â€” Final Project | This README |
 
 ## 9. Final submission checklist
 
@@ -231,20 +231,22 @@ Representative tool-call evidence for Assignment 01 is documented in `01-tool-ca
 | 1 | Define the target user and problem | Documented |
 | 2 | Preserve Week 1–3 work | Verified in the repository branch |
 | 3 | Implement at least three tools, including MCP integration | Completed and tested |
-| 4 | Record agent execution traces | Implemented; sanitized trace evidence and representative IDs documented |
+| 4 | Record agent execution traces | Implemented; sanitized trace evidence documented |
 | 5 | Evaluate ten cases and document failures | Completed across multiple runs; see `evaluation/REPORT.md` |
 | 6 | Deploy a publicly accessible demo | Deployed and verified on Railway |
 | 7 | Document architecture, results and limitations | Completed |
-| 8 | Record a demonstration video under three minutes | Pending |
-| 9 | Complete the personal AI-use reflection | Draft completed; personal accuracy review required |
+| 8 | Upload a demonstration video under three minutes | Uploaded; current duration is 3:35, so trimming is needed if the limit is strict |
+| 9 | Complete the personal AI-use reflection | Draft completed; personal accuracy review pending |
+| 10 | Verify setup from a clean clone | Not completed; skipped due to time constraints |
+| 11 | Create the final pull request | Created: PR #36, currently open for review |
 
 ### Remaining submission tasks
 
 - [ ] Review `05-readme-and-demo/HOW_I_USED_AI.md` and confirm it accurately reflects my experience.
-- [ ] Record and upload the demonstration video (under three minutes).
-- [ ] Add the actual video URL to the main project README.
+- [ ] Trim the demonstration video to under three minutes if the duration limit is strict.
 - [ ] Verify the project setup from a clean clone in a fresh virtual environment.
-- [ ] Create the final pull request for review.
+- [x] Upload the demonstration video and add its URL to the main project README.
+- [x] Create the final pull request for review (#36).
 
 ## 10. Live demo
 
@@ -254,7 +256,7 @@ Representative tool-call evidence for Assignment 01 is documented in `01-tool-ca
 
 **Backend health check:** https://ai-assignments-nov-2026-production.up.railway.app/health
 
-**Demo video:** Pending recording.
+**Demo video:** https://youtu.be/1pAOlLu7yoQ (uploaded; duration 3 minutes 35 seconds).
 
 ---
 
