@@ -243,3 +243,10 @@ The ten evaluation cases (A01â€“A10) passed across multiple runs.
 Additional verification:
 
 - Automated unit tests: **5/5 passed**
+## Demo Video
+
+**Agriculture Knowledge Agent — Week 4 Demonstration**
+
+[Watch the project demonstration](https://youtu.be/1pAOlLu7yoQ)
+
+**Duration:** 3 minutes 35 seconds.
